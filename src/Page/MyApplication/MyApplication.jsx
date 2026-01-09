@@ -4,7 +4,9 @@ import ApplicationTable from './ApplicationTable'
 import UseAuth from '../../Hooks/UseAuth'
 
 const promiseApplication = email=> {
-  return fetch(`http://localhost:3000/user-application?email=${email}`).then(res => res.json())
+  return fetch(`http://localhost:3000/user-application?email=${email}`, {
+    credentials:'include'
+  }).then(res => res.json())
 }
 const MyApplication = () => {
   const {user} = UseAuth()
